@@ -17,7 +17,7 @@
   "rewrites": [
     {
       "source": "/favicon.ico",
-      "destination": "/assets/favicon.png"
+      "destination": "/favicon.png"
     }
   ]
 }

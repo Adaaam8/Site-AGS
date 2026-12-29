@@ -27,12 +27,7 @@
                 "output": "/assets"
               },
               {
-                "glob": "favicon.png",
-                "input": ".",
-                "output": "/"
-              },
-              {
-                "glob": "sitemap.xml",
+                "glob": "**/*",
                 "input": "public",
                 "output": "/"
               }
