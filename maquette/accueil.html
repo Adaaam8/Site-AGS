@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil AGS Concept</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Syne:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#A9441A}a:hover{color:#7E3010}
+</style>
+</helmet>
+<div style="font-family: Syne, sans-serif; color: #0F1923; background: #F7F4EF; font-size: 17px; line-height: 1.6; font-variant-numeric: lining-nums; overflow-x: clip">
+
+<header style="background: #0F1923">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px">
+<a href="/" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #F7F4EF"><img src="../src/assets/logo.png" alt="" style="width: 46px; height: 46px; display: block"><span style="font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 600">AGS Concept</span></a>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Navigation principale" style="display: flex; align-items: center; gap: 30px; font-size: 15px">
+<a href="#realisations" style="color: #F7F4EF; text-decoration: none; padding: 10px 0">Réalisations</a>
+<a href="#offres" style="color: #F7F4EF; text-decoration: none; padding: 10px 0">Offres et prix</a>
+<a href="#methode" style="color: #F7F4EF; text-decoration: none; padding: 10px 0">Méthode</a>
+<a href="#apropos" style="color: #F7F4EF; text-decoration: none; padding: 10px 0">À propos</a>
+<a href="/rendez-vous" style="background: #E06732; color: #0F1923; font-weight: 600; text-decoration: none; padding: 12px 22px; border-radius: 6px">Prendre rendez-vous</a>
+</nav>
+</sc-if>
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="font: 600 15px Syne, sans-serif; color: #F7F4EF; background: transparent; border: 1px solid #5C6B79; border-radius: 6px; padding: 0 18px; height: 46px">{{ menuLabel }}</button>
+</sc-if>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Menu" style="flex: 1 0 100%; display: flex; flex-direction: column; font-size: 19px">
+<a href="#realisations" onClick="{{ closeMenu }}" style="color: #F7F4EF; text-decoration: none; padding: 13px 0; border-top: 1px solid #2C3A48">Réalisations</a>
+<a href="#offres" onClick="{{ closeMenu }}" style="color: #F7F4EF; text-decoration: none; padding: 13px 0; border-top: 1px solid #2C3A48">Offres et prix</a>
+<a href="#methode" onClick="{{ closeMenu }}" style="color: #F7F4EF; text-decoration: none; padding: 13px 0; border-top: 1px solid #2C3A48">Méthode</a>
+<a href="#apropos" onClick="{{ closeMenu }}" style="color: #F7F4EF; text-decoration: none; padding: 13px 0; border-top: 1px solid #2C3A48">À propos</a>
+</nav>
+</sc-if>
+</div>
+</header>
+
+<section style="background: #0F1923; color: #F7F4EF; margin-top: -1px">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(36px, 5vw, 72px) 24px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px 56px">
+<div style="flex: 1 1 440px; min-width: 0; padding-bottom: clamp(8px, 7vw, 104px)">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(46px, 5.7vw, 82px); line-height: 1; letter-spacing: -0.015em; text-wrap: balance">La vitrine qui reste ouverte quand vous fermez.</h1>
+<p style="margin: 28px 0 0; max-width: 500px; font-size: 18px; color: #D3D8DC">Je crée des sites clairs et rapides pour les artisans, commerçants et petites entreprises autour de Reims. Vos clients vous trouvent, voient votre travail et vous contactent.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="/rendez-vous" style="background: #E06732; color: #0F1923; font-weight: 600; text-decoration: none; padding: 16px 26px; border-radius: 6px">Réserver un appel de 15 min</a>
+<a href="#realisations" style="color: #F7F4EF; text-decoration: none; padding: 15px 26px; border: 1px solid #5C6B79; border-radius: 6px">Voir les réalisations</a>
+</div>
+<p style="margin: 20px 0 0; font-size: 15px; color: #AEB7BF">Appel gratuit et sans engagement. Site vitrine à partir de 650 €.</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0">
+<svg viewBox="0 0 600 560" role="img" aria-label="Une boutique fermée, la nuit. Dans sa vitrine éclairée, son site internet reste ouvert." style="display: block; width: 100%; height: auto">
+<g fill="#E06732"><circle cx="38" cy="96" r="3"></circle><circle cx="112" cy="34" r="2"></circle><circle cx="206" cy="58" r="3.5"></circle><circle cx="318" cy="22" r="2"></circle><circle cx="402" cy="62" r="2.5"></circle><circle cx="497" cy="30" r="4"></circle><circle cx="566" cy="104" r="2"></circle><circle cx="20" cy="222" r="2"></circle><circle cx="582" cy="238" r="3"></circle></g>
+<path d="M60 508 L500 508 L560 560 L0 560 Z" fill="#F2B98F" opacity=".16"></path>
+<rect x="52" y="104" width="496" height="404" fill="#213243"></rect>
+<rect x="40" y="92" width="520" height="16" fill="#30465B"></rect>
+<rect x="72" y="124" width="456" height="58" fill="#0B131B"></rect>
+<text x="300" y="164" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="34" font-weight="600" fill="#F7F4EF">Votre enseigne</text>
+<g><path d="M72 190 h57 l-6 46 h-63z" fill="#E06732"></path><path d="M129 190 h57 l-4 46 h-59z" fill="#F7F4EF"></path><path d="M186 190 h57 l-2 46 h-59z" fill="#E06732"></path><path d="M243 190 h57 v46 h-59z" fill="#F7F4EF"></path><path d="M300 190 h57 l2 46 h-59z" fill="#E06732"></path><path d="M357 190 h57 l4 46 h-59z" fill="#F7F4EF"></path><path d="M414 190 h57 l6 46 h-59z" fill="#E06732"></path><path d="M471 190 h57 l12 46 h-63z" fill="#F7F4EF"></path></g>
+<rect x="76" y="252" width="312" height="220" fill="#F7F4EF"></rect>
+<rect x="76" y="252" width="312" height="26" fill="#E4DDD2"></rect>
+<circle cx="91" cy="265" r="4" fill="#A9441A"></circle><circle cx="105" cy="265" r="4" fill="#8A8177"></circle><circle cx="119" cy="265" r="4" fill="#8A8177"></circle>
+<rect x="136" y="258" width="236" height="14" rx="7" fill="#F7F4EF"></rect>
+<text x="148" y="269" font-family="Syne, sans-serif" font-size="10" fill="#4A4640">votre-enseigne.fr</text>
+<text x="96" y="320" font-family="Cormorant Garamond, serif" font-size="29" font-weight="600" fill="#0F1923">Commandez ce soir,</text>
+<text x="96" y="349" font-family="Cormorant Garamond, serif" font-size="29" font-weight="600" fill="#0F1923">retirez demain.</text>
+<rect x="96" y="368" width="124" height="32" rx="4" fill="#E06732"></rect><text x="158" y="389" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="600" fill="#0F1923">Commander</text>
+<g fill="#E9DFD0"><rect x="96" y="418" width="84" height="54"></rect><rect x="190" y="418" width="84" height="54"></rect><rect x="284" y="418" width="84" height="54"></rect></g>
+<g fill="#C98B5E"><ellipse cx="138" cy="450" rx="26" ry="12"></ellipse><circle cx="232" cy="448" r="15"></circle><path d="M302 460 q24 -34 48 0z"></path></g>
+<rect x="68" y="472" width="328" height="10" fill="#30465B"></rect>
+<rect x="412" y="252" width="104" height="256" fill="#142130"></rect><rect x="424" y="264" width="80" height="172" fill="#1C2D3D"></rect>
+<path d="M464 292 L436 318 M464 292 L492 318" stroke="#AEB7BF" stroke-width="1.5"></path>
+<rect x="428" y="318" width="72" height="34" fill="#F7F4EF"></rect><text x="464" y="340" text-anchor="middle" font-family="Syne, sans-serif" font-size="14" font-weight="600" fill="#0F1923">Fermé</text>
+<circle cx="426" cy="462" r="4" fill="#E06732"></circle>
+<rect x="0" y="506" width="600" height="3" fill="#30465B"></rect>
+</svg>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px">
+<h2 style="margin: 0; max-width: 760px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.06; text-wrap: balance">Un site utile dès la première visite</h2>
+<div style="margin-top: 44px; display: flex; flex-direction: column; border-bottom: 1px solid #CFC7BA">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 26px 0; border-top: 1px solid #CFC7BA"><h3 style="flex: 1 1 260px; margin: 0; font-size: 21px; font-weight: 600">Vous êtes artisan</h3><p style="flex: 2 1 420px; margin: 0; max-width: 640px">Vos chantiers en photo, votre zone d’intervention et une demande de devis en deux minutes.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 26px 0; border-top: 1px solid #CFC7BA"><h3 style="flex: 1 1 260px; margin: 0; font-size: 21px; font-weight: 600">Vous tenez un commerce</h3><p style="flex: 2 1 420px; margin: 0; max-width: 640px">Vos horaires à jour, vos produits, l’itinéraire et, si vous le souhaitez, la vente en ligne.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 26px 0; border-top: 1px solid #CFC7BA"><h3 style="flex: 1 1 260px; margin: 0; font-size: 21px; font-weight: 600">Vous dirigez une petite entreprise</h3><p style="flex: 2 1 420px; margin: 0; max-width: 640px">Vos services expliqués simplement, vos références et un agenda pour prendre <span style="white-space: nowrap">rendez-vous</span>.</p></div>
+</div>
+</section>
+
+<section id="realisations" style="background: #EBE5DB">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.06">Réalisations</h2>
+<p style="margin: 0; max-width: 430px">Pour chaque projet : le besoin de départ, ce que j’ai construit et ce que cela a changé.</p>
+</div>
+<div style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: center">
+<div data-picture-slot style="flex: 3 1 480px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; background: #D5CCBE; color: #4A4640; display: flex; align-items: center; justify-content: center; font-size: 15px">Capture du projet 1</div>
+<div style="flex: 2 1 320px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 36px; line-height: 1.1; font-weight: 600">[Nom du client]</h3>
+<p style="margin: 6px 0 0; color: #4A4640">[Métier, ville]</p>
+<p style="margin: 22px 0 0"><strong style="font-weight: 600">Le besoin.</strong> [Une phrase]</p>
+<p style="margin: 10px 0 0"><strong style="font-weight: 600">Le site.</strong> [Une phrase]</p>
+<p style="margin: 10px 0 0"><strong style="font-weight: 600">Le résultat.</strong> [Un fait vérifiable]</p>
+<a href="#realisations" style="display: inline-block; margin-top: 18px; padding: 10px 0; font-weight: 600">Visiter le site</a>
+</div>
+</div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px">
+<div><div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #D5CCBE; color: #4A4640; display: flex; align-items: center; justify-content: center; font-size: 15px">Capture du projet 2</div><h3 style="margin: 18px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.15; font-weight: 600">[Projet offert à une association]</h3><p style="margin: 4px 0 0; color: #4A4640">[Le besoin et le résultat, en une phrase]</p></div>
+<div><div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #D5CCBE; color: #4A4640; display: flex; align-items: center; justify-content: center; font-size: 15px">Capture du projet 3</div><h3 style="margin: 18px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.15; font-weight: 600">[Démonstration pour un artisan]</h3><p style="margin: 4px 0 0; color: #4A4640">Projet fictif, réalisé pour montrer un exemple de site.</p></div>
+</div>
+</div>
+</section>
+
+<section id="offres" style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.06">Des prix annoncés dès le départ</h2>
+<div style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: stretch">
+<div style="flex: 1 1 460px; min-width: 0; background: #0F1923; color: #F7F4EF; padding: clamp(28px, 4vw, 48px); box-sizing: border-box; border-radius: 8px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">Site vitrine</h3>
+<p style="margin: 10px 0 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(54px, 6vw, 78px); line-height: 1; font-weight: 500; color: #F08A5B"><span style="font-family: Syne, sans-serif; font-size: 16px; color: #D3D8DC">à partir de </span>650 €</p>
+<ul style="margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="padding: 12px 0; border-top: 1px solid #2C3A48">Maquette validée avec vous avant de construire</li>
+<li style="padding: 12px 0; border-top: 1px solid #2C3A48">Site adapté au téléphone, à la tablette et à l’ordinateur</li>
+<li style="padding: 12px 0; border-top: 1px solid #2C3A48">Trois séries de modifications incluses</li>
+<li style="padding: 12px 0; border-top: 1px solid #2C3A48">Mise en ligne et un mois d’assistance</li>
+<li style="padding: 12px 0; border-top: 1px solid #2C3A48">Livraison sous 3 semaines</li>
+</ul>
+<a href="/rendez-vous" style="display: inline-block; margin-top: 24px; background: #E06732; color: #0F1923; font-weight: 600; text-decoration: none; padding: 16px 26px; border-radius: 6px">Parler de mon site</a>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between">
+<div style="padding: 0 0 28px"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; align-items: baseline"><h3 style="margin: 0; font-size: 21px; font-weight: 600">Boutique en ligne</h3><span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600">dès 1 000 €</span></div><p style="margin: 8px 0 0">Catalogue, paiement sécurisé, livraison ou retrait, et une formation pour gérer vos produits.</p></div>
+<div style="padding: 28px 0; border-top: 1px solid #CFC7BA"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; align-items: baseline"><h3 style="margin: 0; font-size: 21px; font-weight: 600">Logo et identité</h3><span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600">dès 400 €</span></div><p style="margin: 8px 0 0">Logo, couleurs et typographies, avec un guide simple pour vos cartes, votre enseigne et vos réseaux.</p></div>
+<div style="padding: 28px 0; border-top: 1px solid #CFC7BA"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; align-items: baseline"><h3 style="margin: 0; font-size: 21px; font-weight: 600">Visibilité sur Google</h3><span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600">dès 150 € par mois</span></div><p style="margin: 8px 0 0">Fiche Google, textes et réglages techniques, avec un bilan mensuel. Sans engagement.</p></div>
+<p style="margin: 0; padding-top: 28px; border-top: 1px solid #CFC7BA; color: #4A4640">Le devis précise le prix final avant le début du travail.</p>
+</div>
+</div>
+</section>
+
+<section id="methode" style="background: #0F1923; color: #F7F4EF">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px">
+<h2 style="margin: 0; max-width: 700px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.06; text-wrap: balance">De l’appel à la mise en ligne, en quatre étapes</h2>
+<ol style="margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 36px 32px">
+<li style="border-top: 2px solid #E06732; padding-top: 18px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1; color: #F08A5B">1</span><h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">On se parle</h3><p style="margin: 0; color: #D3D8DC">15 minutes pour comprendre votre activité et vos clients.</p></li>
+<li style="border-top: 2px solid #E06732; padding-top: 18px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1; color: #F08A5B">2</span><h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">Vous voyez la maquette</h3><p style="margin: 0; color: #D3D8DC">Je dessine les pages. Vous les validez avant que je construise.</p></li>
+<li style="border-top: 2px solid #E06732; padding-top: 18px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1; color: #F08A5B">3</span><h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">Je construis</h3><p style="margin: 0; color: #D3D8DC">Vous suivez l’avancement sur un lien privé et vous me faites vos retours.</p></li>
+<li style="border-top: 2px solid #E06732; padding-top: 18px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1; color: #F08A5B">4</span><h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">Votre site ouvre</h3><p style="margin: 0; color: #D3D8DC">Je le mets en ligne et je reste disponible pendant un mois.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="apropos" style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) 24px; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center">
+<div data-picture-slot style="flex: 1 1 300px; max-width: 420px; width: 100%; aspect-ratio: 4 / 5; background: #D5CCBE; color: #4A4640; display: flex; align-items: center; justify-content: center; font-size: 15px">Votre portrait</div>
+<div style="flex: 2 1 420px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.2vw, 58px); line-height: 1.06; text-wrap: balance">Un seul interlocuteur, du premier appel à la mise en ligne</h2>
+<p style="margin: 26px 0 0; max-width: 600px; font-size: 18px">Je m’appelle Adam et je vis à Reims. Avant de créer des sites, j’ai travaillé en logistique, où mon rôle était de rendre les choses plus simples et plus fiables. J’applique la même idée à votre site : chaque page a une utilité, et rien ne complique la vie de vos clients.</p>
+</div>
+</section>
+
+<section style="background: #E06732; color: #0F1923">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(52px, 6vw, 84px) 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px 48px">
+<h2 style="margin: 0; flex: 1 1 440px; max-width: 700px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.04; text-wrap: balance">Parlons de votre site pendant 15 minutes.</h2>
+<a href="/rendez-vous" style="background: #0F1923; color: #F7F4EF; font-weight: 600; text-decoration: none; padding: 18px 30px; border-radius: 6px">Choisir un créneau</a>
+</div>
+</section>
+
+<footer style="background: #0F1923; color: #D3D8DC; font-size: 15px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 28px"><a href="mailto:contact@ags-concept.com" style="color: #F7F4EF; padding: 10px 0">contact@ags-concept.com</a><a href="tel:+33782928620" style="color: #F7F4EF; padding: 10px 0">07 82 92 86 20</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 28px"><a href="#apropos" style="color: #D3D8DC; padding: 10px 0">Mentions légales</a><a href="#apropos" style="color: #D3D8DC; padding: 10px 0">Confidentialité</a><span style="padding: 10px 0">© 2027 AGS Concept</span></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5387}}'>
+class Component extends DCLogic {
+state = { narrow: typeof window !== 'undefined' && window.innerWidth < 900, menu: false };
+componentDidMount() {
+this.onSize = () => this.setState({ narrow: window.innerWidth < 900 });
+this.onSize();
+window.addEventListener('resize', this.onSize);
+}
+componentWillUnmount() { window.removeEventListener('resize', this.onSize); }
+renderVals() {
+const { narrow, menu } = this.state;
+return {
+narrow, wide: !narrow, menuOpen: narrow && menu, menuLabel: menu ? 'Fermer' : 'Menu',
+toggleMenu: () => this.setState({ menu: !menu }),
+closeMenu: () => this.setState({ menu: false })
+};
+}
+}
+</script>
+</body>
+</html>

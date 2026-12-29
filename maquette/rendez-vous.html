@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Prendre rendez-vous avec AGS Concept</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Syne:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#A9441A}a:hover{color:#7E3010}
+</style>
+</helmet>
+<div style="font-family: Syne, sans-serif; color: #0F1923; background: #F7F4EF; font-size: 17px; line-height: 1.6; font-variant-numeric: lining-nums; overflow-x: clip">
+
+<header style="background: #0F1923">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px">
+<a href="/" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #F7F4EF"><img src="../src/assets/logo.png" alt="" style="width: 46px; height: 46px; display: block"><span style="font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 600">AGS Concept</span></a>
+<a href="/" style="color: #F7F4EF; font-size: 15px; padding: 10px 0">Accueil</a>
+</div>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) 24px clamp(56px, 7vw, 96px); display: grid; grid-template-columns: {{ cols }}; grid-template-rows: auto 1fr; gap: 36px 72px; align-items: start">
+
+<div style="min-width: 0">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(44px, 5vw, 70px); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance">Réservez 15 minutes pour votre site</h1>
+<p style="margin: 22px 0 0; font-size: 18px; max-width: 460px">Choisissez un jour et une heure. Je vous appelle, c’est gratuit et cela ne vous engage à rien.</p>
+</div>
+
+<div style="grid-column: {{ cardCol }}; grid-row: {{ cardRow }}; min-width: 0; background: #FFFFFF; border-radius: 8px; box-sizing: border-box; padding: clamp(20px, 3.4vw, 44px)">
+<sc-if value="{{ booking }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px"><h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 1.1; font-weight: 600">Janvier 2027</h2><span style="font-size: 15px; color: #55514A">Heure de Paris</span></div>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 14px; color: #55514A"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+<div style="margin-top: 8px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+<span></span><span></span><span></span><span></span>
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="31">
+<button onClick="{{ d.pick }}" disabled="{{ d.off }}" aria-pressed="{{ d.on }}" aria-label="{{ d.label }}" style="height: 48px; border: 0; border-radius: 6px; font: 600 16px Syne, sans-serif; padding: 0; background: {{ d.bg }}; color: {{ d.fg }}; cursor: {{ d.cursor }}">{{ d.n }}</button>
+</sc-for>
+</div>
+<h3 style="margin: 30px 0 0; font-size: 17px; font-weight: 600">{{ dayTitle }}</h3>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="6">
+<button onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="height: 48px; border-radius: 6px; border: 1px solid {{ s.line }}; background: {{ s.bg }}; color: {{ s.fg }}; font: 600 16px Syne, sans-serif; cursor: pointer">{{ s.t }}</button>
+</sc-for>
+</div>
+<form onSubmit="{{ submit }}" style="margin: 30px 0 0; padding-top: 28px; border-top: 1px solid #DDD6CA; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 18px 16px">
+<div><label for="nom" style="display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px">Votre nom</label><input id="nom" name="nom" required autocomplete="name" style="width: 100%; box-sizing: border-box; height: 50px; border: 1px solid #857E73; border-radius: 6px; padding: 0 14px; font: 400 16px Syne, sans-serif; color: #0F1923; background: #FFFFFF"></div>
+<div><label for="tel" style="display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px">Votre téléphone</label><input id="tel" name="tel" type="tel" required autocomplete="tel" style="width: 100%; box-sizing: border-box; height: 50px; border: 1px solid #857E73; border-radius: 6px; padding: 0 14px; font: 400 16px Syne, sans-serif; color: #0F1923; background: #FFFFFF"></div>
+<div><label for="mail" style="display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px">Votre e-mail</label><input id="mail" name="mail" type="email" required autocomplete="email" style="width: 100%; box-sizing: border-box; height: 50px; border: 1px solid #857E73; border-radius: 6px; padding: 0 14px; font: 400 16px Syne, sans-serif; color: #0F1923; background: #FFFFFF"></div>
+<div><label for="besoin" style="display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px">Votre besoin</label><select id="besoin" name="besoin" style="width: 100%; box-sizing: border-box; height: 50px; border: 1px solid #857E73; border-radius: 6px; padding: 0 12px; font: 400 16px Syne, sans-serif; color: #0F1923; background: #FFFFFF"><option>Un site vitrine</option><option>Une boutique en ligne</option><option>Un logo, une identité</option><option>Être visible sur Google</option><option>Je ne sais pas encore</option></select></div>
+<button type="submit" style="grid-column: 1 / -1; min-height: 56px; border: 0; border-radius: 6px; background: #E06732; color: #0F1923; font: 600 17px Syne, sans-serif; padding: 8px 20px; cursor: pointer">{{ cta }}</button>
+<p style="grid-column: 1 / -1; margin: 0; font-size: 14px; color: #55514A">Vos coordonnées servent uniquement à préparer cet appel.</p>
+</form>
+</sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px 0">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 48px; line-height: 1.05; font-weight: 500">C’est réservé.</h2>
+<p style="margin: 18px 0 0; font-size: 20px; font-weight: 600">{{ recap }}</p>
+<p style="margin: 10px 0 0; max-width: 440px">Je vous appelle à cette heure-là. Vous recevez un e-mail de confirmation, avec un lien pour déplacer ou annuler.</p>
+<button onClick="{{ reset }}" style="margin-top: 28px; height: 50px; border: 1px solid #857E73; border-radius: 6px; background: #FFFFFF; color: #0F1923; font: 600 16px Syne, sans-serif; padding: 0 22px; cursor: pointer">Changer de créneau</button>
+</div>
+</sc-if>
+</div>
+
+<div style="min-width: 0">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Pendant l’appel</h2>
+<ul style="margin: 12px 0 0; padding: 0; list-style: none; max-width: 460px">
+<li style="padding: 13px 0; border-top: 1px solid #CFC7BA">Vous me parlez de votre activité et de vos clients.</li>
+<li style="padding: 13px 0; border-top: 1px solid #CFC7BA">Je vous dis ce qui vous serait utile, et ce qui ne l’est pas.</li>
+<li style="padding: 13px 0; border-top: 1px solid #CFC7BA; border-bottom: 1px solid #CFC7BA">Vous repartez avec une idée du prix et du délai.</li>
+</ul>
+<h2 style="margin: 36px 0 0; font-size: 18px; font-weight: 600">Vous préférez écrire ou appeler ?</h2>
+<div style="margin-top: 6px; display: flex; flex-direction: column; align-items: flex-start"><a href="mailto:contact@ags-concept.com" style="padding: 9px 0">contact@ags-concept.com</a><a href="tel:+33782928620" style="padding: 9px 0">07 82 92 86 20</a><a href="https://wa.me/33782928620" style="padding: 9px 0">Envoyer un message WhatsApp</a></div>
+</div>
+</main>
+
+<footer style="background: #0F1923; color: #D3D8DC; font-size: 15px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px"><span style="padding: 10px 0">© 2027 AGS Concept</span><a href="/" style="color: #D3D8DC; padding: 10px 0">Mentions légales et confidentialité</a></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+state = { day: 12, slot: '10:30', done: false, narrow: typeof window !== 'undefined' && window.innerWidth < 900 };
+componentDidMount() {
+this.onSize = () => this.setState({ narrow: window.innerWidth < 900 });
+this.onSize();
+window.addEventListener('resize', this.onSize);
+}
+componentWillUnmount() { window.removeEventListener('resize', this.onSize); }
+renderVals() {
+const { day, slot, done, narrow } = this.state;
+const names = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+const name = (n) => names[(n + 3) % 7];
+const full = (n) => name(n) + ' ' + n + ' janvier';
+const days = Array.from({ length: 31 }, (_, i) => {
+const n = i + 1, off = n < 5 || (n + 3) % 7 > 4, on = n === day;
+return { n, off, on, label: full(n) + (off ? ', indisponible' : ''),
+bg: on ? '#0F1923' : off ? 'transparent' : '#F4E3D8', fg: on ? '#FFFFFF' : off ? '#767068' : '#0F1923',
+cursor: off ? 'default' : 'pointer', pick: () => this.setState({ day: n }) };
+});
+const slots = ['09:30', '10:30', '11:30', '14:00', '16:00', '18:00'].map((t) => {
+const on = t === slot;
+return { t: t.replace(':', '\u00a0h\u00a0'), on, bg: on ? '#0F1923' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F1923', line: on ? '#0F1923' : '#857E73', pick: () => this.setState({ slot: t }) };
+});
+const when = full(day) + ' à ' + slot.replace(':', '\u00a0h\u00a0');
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+return { cols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) minmax(0, 1.5fr)', cardCol: narrow ? 'auto' : '2', cardRow: narrow ? 'auto' : '1 / span 2', days, slots, done, booking: !done, dayTitle: cap(full(day)), cta: 'Réserver ' + when, recap: cap(when),
+submit: (e) => { e.preventDefault(); this.setState({ done: true }); },
+reset: () => this.setState({ done: false }) };
+}
+}
+</script>
+</body>
+</html>
