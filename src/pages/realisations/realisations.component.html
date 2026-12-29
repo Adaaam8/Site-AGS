@@ -1,3 +1,46 @@
 <section class="conteneur py-section">
   <h1 class="text-titre-1">Réalisations</h1>
+  <p class="mt-7 max-w-[600px] text-[18px]">
+    Pour chaque projet : le besoin de départ, le site que j’ai construit et ce que cela a changé. Quand un projet est
+    fictif, c’est écrit.
+  </p>
 </section>
+
+<!-- Les textes viennent de src/contenu/projets.ts. Un fond sur deux est plus foncé, pour séparer les projets. -->
+@for (projet of projets; track $index) {
+  <article [class.bg-creme-fonce]="$even">
+    <div class="conteneur flex flex-wrap items-center gap-x-14 gap-y-8 py-section">
+      <app-capture [projet]="projet" [numero]="$index + 1" class="min-w-0 flex-[3_1_480px]" />
+      <div class="min-w-0 flex-[2_1_360px]">
+        @if (projet.mention) {
+          <p class="mb-4 inline-block rounded-md border border-trait-champ px-3 py-1 text-[15px] font-semibold">{{ projet.mention }}</p>
+        }
+        <h2 class="text-[clamp(32px,3.2vw,44px)] font-semibold leading-[1.1]">{{ projet.nom }}</h2>
+        <p class="mt-1.5 text-gris">{{ projet.metier }}</p>
+        <dl class="mt-6 divide-y divide-trait border-y border-trait">
+          <div class="py-3.5">
+            <dt class="font-semibold">Le besoin</dt>
+            <dd>{{ projet.besoin }}</dd>
+          </div>
+          <div class="py-3.5">
+            <dt class="font-semibold">Le site</dt>
+            <dd>{{ projet.site }}</dd>
+          </div>
+          @if (projet.resultat) {
+            <div class="py-3.5">
+              <dt class="font-semibold">Le résultat</dt>
+              <dd>{{ projet.resultat }}</dd>
+            </div>
+          }
+        </dl>
+        @if (projet.adresse) {
+          <a [href]="projet.adresse" class="lien mt-4 inline-block py-2.5 font-semibold">Visiter le site</a>
+        } @else {
+          <p class="mt-4 py-2.5 font-semibold text-gris">[À COMPLÉTER : lien du site]</p>
+        }
+      </div>
+    </div>
+  </article>
+}
+
+<app-bandeau-rendez-vous />
