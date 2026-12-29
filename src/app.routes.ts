@@ -55,7 +55,7 @@ export const routes: Routes = [
     title: 'Prendre rendez-vous | AGS Concept',
     data: {
       description:
-        'Réservez un appel de 15 minutes pour parler de votre site. C’est gratuit et cela ne vous engage à rien.',
+        'Réservez un appel de 30 minutes pour parler de votre site. C’est gratuit et cela ne vous engage à rien.',
     },
   },
   {
