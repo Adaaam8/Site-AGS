@@ -11,3 +11,5 @@ npm-debug.log*
 yarn-debug.log*
 .vercel
 .env*.local
+.angular/
+.claude/worktrees/
