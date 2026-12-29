@@ -1,7 +1,7 @@
 # AGS Concept : refonte du site
 
 Site vitrine d'Adam, qui crée des sites pour les **artisans, commerçants et petites entreprises autour de Reims**.
-Le site doit : présenter les services, prouver qu'il sait faire un beau site, et faire **réserver un appel de 15 min**.
+Le site doit : présenter les services, prouver qu'il sait faire un beau site, et faire **réserver un appel de 30 min**.
 
 Réponds en français, de façon directe. Adam apprend le développement : explique chaque choix important en une ou deux phrases simples.
 

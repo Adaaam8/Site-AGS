@@ -37,7 +37,7 @@ Voir le site pendant le travail : `npm run dev`, puis http://localhost:3000
 
 ## Étape 4 : le rendez-vous
 
-*Avant :* crée un compte Cal.com, relie ton agenda, crée un rendez-vous « Appel découverte » de 15 min avec le téléphone obligatoire, et note son lien.
+*Avant :* crée un compte Cal.com, relie ton agenda, crée un rendez-vous « Appel découverte » de 30 min avec le téléphone obligatoire, et note son lien.
 
 > Fais uniquement l'étape 4 : construis `/rendez-vous` d'après `maquette/rendez-vous.html`. L'agenda dessiné est une démonstration : à sa place, intègre mon agenda Cal.com ([COLLE TON LIEN]) aux couleurs du site, chargé seulement sur cette page, avec un lien direct s'il ne se charge pas.
 > Ajoute dessous un formulaire court pour ceux qui préfèrent écrire : nom, e-mail, besoin, message. Il utilise `api/contact.js`, que tu simplifies pour ces champs : plus de société, code postal ni pays obligatoires, plus de PDF. Échappe les textes saisis avant de les mettre dans les e-mails et ajoute un champ piège contre les robots.
