@@ -21,7 +21,7 @@ type NomChamp = 'nom' | 'email' | 'besoin' | 'message';
   imports: [ReactiveFormsModule, RouterLink],
 })
 export class FormulaireComponent {
-  /** La même liste est vérifiée par api/contact.js : modifier les deux ensemble. */
+  /** La même liste est vérifiée par functions/api/contact.js : modifier les deux ensemble. */
   readonly besoins = [
     'Un site vitrine',
     'Une boutique en ligne',

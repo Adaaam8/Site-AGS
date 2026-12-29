@@ -13,3 +13,6 @@ yarn-debug.log*
 .env*.local
 .angular/
 .claude/worktrees/
+# Clés locales et dossier de travail de Wrangler, l'outil de Cloudflare
+.dev.vars*
+.wrangler/

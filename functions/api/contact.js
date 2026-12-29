@@ -1,5 +1,6 @@
 // Reçoit le formulaire de la page /rendez-vous et l'envoie par e-mail avec Brevo.
-// Variables nécessaires : BREVO_API_KEY, AGS_SENDER_EMAIL, AGS_SENDER_NAME, AGS_INTERNAL_EMAIL.
+// Cloudflare Pages exécute ce fichier à l'adresse /api/contact, d'après son emplacement.
+// Variables à régler dans Cloudflare, lues dans « env » : BREVO_API_KEY, AGS_SENDER_EMAIL, AGS_SENDER_NAME, AGS_INTERNAL_EMAIL.
 
 const BESOINS = [
   'Un site vitrine',
@@ -9,45 +10,50 @@ const BESOINS = [
   'Je ne sais pas encore',
 ];
 
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ success: false, error: 'Méthode non autorisée.' });
+export async function onRequest({ request, env }) {
+  if (request.method !== 'POST') {
+    return Response.json({ success: false, error: 'Méthode non autorisée.' }, { status: 405, headers: { Allow: 'POST' } });
   }
 
   let demande;
   try {
-    demande = lireDemande(req.body);
+    demande = lireDemande(await request.json());
   } catch {
-    return res.status(400).json({ success: false, error: 'Demande illisible.' });
+    return refuser(400, 'Demande illisible.');
   }
 
   // Champ piège : invisible à l'écran, seuls les robots le remplissent.
   // On répond « envoyé » sans rien envoyer, pour ne pas leur donner d'indice.
-  if (demande.piege) return res.status(200).json({ success: true });
+  if (demande.piege) return Response.json({ success: true });
 
   const erreurs = verifier(demande);
-  if (erreurs.length > 0) return res.status(400).json({ success: false, error: erreurs.join(' ') });
+  if (erreurs.length > 0) return refuser(400, erreurs.join(' '));
 
   try {
-    await envoyerEmail(emailPourAdam(demande));
+    await envoyerEmail(env, emailPourAdam(env, demande));
   } catch (erreur) {
     console.error('Formulaire : e-mail non envoyé.', erreur.message);
-    return res.status(502).json({ success: false, error: 'Votre message n’a pas pu être envoyé.' });
+    return refuser(502, 'Votre message n’a pas pu être envoyé.');
   }
 
   // Adam a reçu le message : si la suite échoue, on le note sans inquiéter le visiteur.
-  const suite = await Promise.allSettled([envoyerEmail(emailPourVisiteur(demande)), ajouterAuCarnet(demande)]);
+  const suite = await Promise.allSettled([
+    envoyerEmail(env, emailPourVisiteur(env, demande)),
+    ajouterAuCarnet(env, demande),
+  ]);
   for (const etape of suite) {
     if (etape.status === 'rejected') console.warn('Formulaire : étape secondaire échouée.', etape.reason.message);
   }
 
-  return res.status(200).json({ success: true });
+  return Response.json({ success: true });
 }
 
-function lireDemande(corps) {
-  const donnees = typeof corps === 'string' ? JSON.parse(corps) : corps;
-  if (!donnees || typeof donnees !== 'object') throw new Error('corps vide');
+function refuser(status, error) {
+  return Response.json({ success: false, error }, { status });
+}
+
+function lireDemande(donnees) {
+  if (!donnees || typeof donnees !== 'object') throw new Error('demande vide');
   const texte = (valeur) => (typeof valeur === 'string' ? valeur.trim() : '');
   return {
     // Une seule ligne : le nom sert aussi dans l'objet de l'e-mail.
@@ -81,9 +87,9 @@ function habiller(contenu) {
 </div>`;
 }
 
-function emailPourAdam({ nom, email, besoin, message }) {
+function emailPourAdam(env, { nom, email, besoin, message }) {
   return {
-    to: [{ email: process.env.AGS_INTERNAL_EMAIL }],
+    to: [{ email: env.AGS_INTERNAL_EMAIL }],
     // « Répondre » dans la boîte mail écrit directement au visiteur.
     replyTo: { email, name: nom },
     subject: `Nouveau message de ${nom} : ${besoin}`,
@@ -99,10 +105,10 @@ function emailPourAdam({ nom, email, besoin, message }) {
  * Confirmation au visiteur. Elle ne reprend volontairement ni le nom ni le message saisis :
  * sinon un robot pourrait s'en servir pour envoyer son propre texte à n'importe qui.
  */
-function emailPourVisiteur({ email, besoin }) {
+function emailPourVisiteur(env, { email, besoin }) {
   return {
     to: [{ email }],
-    replyTo: { email: process.env.AGS_SENDER_EMAIL },
+    replyTo: { email: env.AGS_SENDER_EMAIL },
     subject: 'J’ai bien reçu votre message',
     htmlContent: habiller(`
     <p style="margin:0">Bonjour,</p>
@@ -112,16 +118,16 @@ function emailPourVisiteur({ email, besoin }) {
   };
 }
 
-function envoyerEmail(email) {
-  const sender = { name: process.env.AGS_SENDER_NAME || 'AGS Concept', email: process.env.AGS_SENDER_EMAIL };
-  return appelerBrevo('smtp/email', { sender, ...email });
+function envoyerEmail(env, email) {
+  const sender = { name: env.AGS_SENDER_NAME || 'AGS Concept', email: env.AGS_SENDER_EMAIL };
+  return appelerBrevo(env, 'smtp/email', { sender, ...email });
 }
 
 /** Ajoute le visiteur aux contacts Brevo (liste n° 2, comme avant). */
-function ajouterAuCarnet({ nom, email, besoin, message }) {
+function ajouterAuCarnet(env, { nom, email, besoin, message }) {
   const mots = nom.split(' ');
   const LASTNAME = mots.length > 1 ? mots.pop() : '';
-  return appelerBrevo('contacts', {
+  return appelerBrevo(env, 'contacts', {
     email,
     attributes: { FIRSTNAME: mots.join(' '), LASTNAME, PROJECT_TYPE: besoin, DESCRIPTION: message },
     listIds: [2],
@@ -129,10 +135,10 @@ function ajouterAuCarnet({ nom, email, besoin, message }) {
   });
 }
 
-async function appelerBrevo(chemin, contenu) {
+async function appelerBrevo(env, chemin, contenu) {
   const reponse = await fetch(`https://api.brevo.com/v3/${chemin}`, {
     method: 'POST',
-    headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
+    headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify(contenu),
     signal: AbortSignal.timeout(8000),
   });
