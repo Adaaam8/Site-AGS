@@ -1,10 +1,17 @@
-import { Routes } from '@angular/router';
+import { Route, Routes } from '@angular/router';
 import { AProposComponent } from './pages/a-propos/a-propos.component';
 import { AccueilComponent } from './pages/accueil/accueil.component';
 import { ConfidentialiteComponent } from './pages/confidentialite/confidentialite.component';
+import { IntrouvableComponent } from './pages/introuvable/introuvable.component';
 import { MentionsLegalesComponent } from './pages/mentions-legales/mentions-legales.component';
 import { RealisationsComponent } from './pages/realisations/realisations.component';
 import { ServicesComponent } from './pages/services/services.component';
+
+const pageIntrouvable: Omit<Route, 'path'> = {
+  component: IntrouvableComponent,
+  title: 'Page introuvable | AGS Concept',
+  data: { description: 'Cette page n’existe pas sur le site AGS Concept.', introuvable: true },
+};
 
 /**
  * Les adresses du site. « title » et « description » sont ce que Google affiche
@@ -75,4 +82,7 @@ export const routes: Routes = [
         'Quelles données le site AGS Concept collecte, à quoi elles servent et comment exercer vos droits.',
     },
   },
+  // « 404 » sert à écrire le fichier au build, « ** » attrape toutes les adresses inconnues.
+  { path: '404', ...pageIntrouvable },
+  { path: '**', ...pageIntrouvable },
 ];

@@ -16,7 +16,7 @@ export class SeoStrategy extends TitleStrategy {
 
   override updateTitle(etat: RouterStateSnapshot): void {
     const titre = this.buildTitle(etat) ?? 'AGS Concept';
-    const description: string = this.pageActive(etat.root).data['description'] ?? '';
+    const { description = '', introuvable = false } = this.pageActive(etat.root).data;
     const adresse = DOMAINE + etat.url.split(/[?#]/)[0];
 
     this.title.setTitle(titre);
@@ -24,7 +24,11 @@ export class SeoStrategy extends TitleStrategy {
     this.meta.updateTag({ property: 'og:title', content: titre });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: adresse });
-    this.lienCanonique().href = adresse;
+
+    // La page 404 n'a pas d'adresse officielle, et Google ne doit pas l'enregistrer.
+    this.meta.updateTag({ name: 'robots', content: introuvable ? 'noindex' : 'index, follow' });
+    if (introuvable) this.document.querySelector('link[rel="canonical"]')?.remove();
+    else this.lienCanonique().href = adresse;
   }
 
   private pageActive(route: ActivatedRouteSnapshot): ActivatedRouteSnapshot {
