@@ -35,6 +35,11 @@
     @apply inline-block rounded-md bg-orange px-[26px] py-4 font-semibold text-nuit transition-colors hover:bg-orange-clair;
   }
 
+  /* Accepter ou refuser les cookies : le même bouton, pour ne pas influencer le choix. */
+  .bouton-choix {
+    @apply min-h-[48px] flex-1 rounded-md bg-nuit px-5 font-semibold text-creme transition-colors hover:bg-trait-sombre;
+  }
+
   /* Lien dans un texte, sur fond clair. */
   .lien {
     @apply text-orange-fonce underline hover:text-orange-survol;

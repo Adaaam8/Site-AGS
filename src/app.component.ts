@@ -2,7 +2,7 @@ import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { CookieBannerComponent } from './cookie-banner/cookie-banner.component';
+import { BandeauCookiesComponent } from './consentement/bandeau-cookies.component';
 import { FooterComponent } from './layout/footer.component';
 import { HeaderComponent } from './layout/header.component';
 
@@ -11,7 +11,7 @@ import { HeaderComponent } from './layout/header.component';
   selector: 'app-root',
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, CookieBannerComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, BandeauCookiesComponent],
 })
 export class AppComponent {
   /** Sur la page rendez-vous, l'en-tête et le pied de page sont allégés pour ne pas distraire. */

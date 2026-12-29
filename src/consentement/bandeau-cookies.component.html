@@ -1,0 +1,20 @@
+@if (consentement.bandeauOuvert()) {
+  <section
+    #bandeau
+    tabindex="-1"
+    aria-label="Choix des cookies"
+    class="fixed inset-x-0 bottom-0 z-50 border-t-4 border-orange bg-white text-nuit outline-none"
+  >
+    <div class="conteneur flex flex-wrap items-center justify-between gap-x-12 gap-y-3 py-4">
+      <p class="max-w-[660px] flex-[1_1_340px] text-[16px]">
+        J’aimerais savoir quelles pages vous sont utiles. Pour cela, le site peut charger un outil de Google, seulement
+        si vous l’acceptez. <a routerLink="/confidentialite" class="lien">En savoir plus</a>
+      </p>
+      <!-- Les deux boutons sont identiques : refuser doit être aussi simple qu'accepter. -->
+      <div class="flex flex-[0_1_300px] gap-3">
+        <button type="button" (click)="consentement.choisir('refuse')" class="bouton-choix">Refuser</button>
+        <button type="button" (click)="consentement.choisir('accepte')" class="bouton-choix">Accepter</button>
+      </div>
+    </div>
+  </section>
+}

@@ -5,6 +5,7 @@
       <div class="flex flex-wrap gap-x-7 gap-y-1">
         <a routerLink="/mentions-legales" class="py-2.5 underline transition-colors hover:text-orange-clair">Mentions légales</a>
         <a routerLink="/confidentialite" class="py-2.5 underline transition-colors hover:text-orange-clair">Confidentialité</a>
+        <button id="bouton-cookies" type="button" (click)="consentement.ouvrir($event.currentTarget)" class="py-2.5 underline transition-colors hover:text-orange-clair">Cookies</button>
       </div>
     </div>
   } @else {
@@ -16,6 +17,7 @@
       <div class="flex flex-wrap gap-x-7 gap-y-1">
         <a routerLink="/mentions-legales" class="py-2.5 underline transition-colors hover:text-orange-clair">Mentions légales</a>
         <a routerLink="/confidentialite" class="py-2.5 underline transition-colors hover:text-orange-clair">Confidentialité</a>
+        <button id="bouton-cookies" type="button" (click)="consentement.ouvrir($event.currentTarget)" class="py-2.5 underline transition-colors hover:text-orange-clair">Cookies</button>
         <span class="py-2.5">© {{ annee }} AGS Concept</span>
       </div>
     </div>
