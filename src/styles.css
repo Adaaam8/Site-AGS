@@ -23,6 +23,16 @@
     @apply mx-auto w-full max-w-page px-6;
   }
 
+  /* Bouton principal. Le texte est foncé : du blanc sur cet orange serait peu lisible. */
+  .bouton {
+    @apply inline-block rounded-md bg-orange px-[26px] py-4 font-semibold text-nuit transition-colors hover:bg-orange-clair;
+  }
+
+  /* Emplacement d'une image pas encore fournie. */
+  .image-attente {
+    @apply flex w-full items-center justify-center bg-creme-attente text-[15px] text-gris;
+  }
+
   /* Pages légales : de longs textes, mis en forme sans classe sur chaque balise. */
   .texte-legal {
     max-width: 720px;

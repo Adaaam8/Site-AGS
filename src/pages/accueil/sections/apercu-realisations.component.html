@@ -1,0 +1,41 @@
+<section id="realisations" class="bg-creme-fonce">
+  <div class="conteneur py-section">
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+      <h2 class="text-titre-2">Réalisations</h2>
+      <p class="max-w-[430px]">Pour chaque projet : le besoin de départ, ce que j’ai construit et ce que cela a changé.</p>
+    </div>
+
+    <!-- Les textes entre crochets sont à compléter avec les vrais projets. -->
+    <div class="mt-11 flex flex-wrap items-center gap-x-10 gap-y-8">
+      <div class="image-attente aspect-[16/10] min-w-0 flex-[3_1_480px]">Capture du projet 1</div>
+      <div class="min-w-0 flex-[2_1_320px]">
+        <h3 class="font-titre text-[36px] font-semibold leading-[1.1]">[Nom du client]</h3>
+        <p class="mt-1.5 text-gris">[Métier, ville]</p>
+        <p class="mt-[22px]"><strong class="font-semibold">Le besoin.</strong> [Une phrase]</p>
+        <p class="mt-2.5"><strong class="font-semibold">Le site.</strong> [Une phrase]</p>
+        <p class="mt-2.5"><strong class="font-semibold">Le résultat.</strong> [Un fait vérifiable]</p>
+        @if (adresseProjet1) {
+          <a
+            [href]="adresseProjet1"
+            class="mt-[18px] inline-block py-2.5 font-semibold text-orange-fonce underline hover:text-orange-survol"
+          >Visiter le site</a>
+        } @else {
+          <span class="mt-[18px] inline-block py-2.5 font-semibold text-gris">[Lien du site]</span>
+        }
+      </div>
+    </div>
+
+    <div class="mt-12 grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-10">
+      <div>
+        <div class="image-attente aspect-[16/10]">Capture du projet 2</div>
+        <h3 class="mt-[18px] font-titre text-[28px] font-semibold leading-[1.15]">[Projet offert à une association]</h3>
+        <p class="mt-1 text-gris">[Le besoin et le résultat, en une phrase]</p>
+      </div>
+      <div>
+        <div class="image-attente aspect-[16/10]">Capture du projet 3</div>
+        <h3 class="mt-[18px] font-titre text-[28px] font-semibold leading-[1.15]">[Démonstration pour un artisan]</h3>
+        <p class="mt-1 text-gris">Projet fictif, réalisé pour montrer un exemple de site.</p>
+      </div>
+    </div>
+  </div>
+</section>

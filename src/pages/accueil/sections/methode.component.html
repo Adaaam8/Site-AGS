@@ -1,0 +1,14 @@
+<section id="methode" class="bg-nuit text-creme">
+  <div class="conteneur py-section">
+    <h2 class="max-w-[700px] text-titre-2">De l’appel à la mise en ligne, en quatre étapes</h2>
+    <ol class="mt-12 grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-8 gap-y-9">
+      @for (etape of etapes; track etape.titre) {
+        <li class="border-t-2 border-orange pt-[18px]">
+          <span class="font-titre text-[40px] leading-none text-orange-clair">{{ $index + 1 }}</span>
+          <h3 class="mb-1.5 mt-2.5 text-[20px] font-semibold">{{ etape.titre }}</h3>
+          <p class="text-gris-clair">{{ etape.texte }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
