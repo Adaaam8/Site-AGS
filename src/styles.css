@@ -3,6 +3,13 @@
 @tailwind utilities;
 
 @layer base {
+  /* Couleurs transmises à l'agenda Cal.com, qui ne connaît pas les classes Tailwind. */
+  :root {
+    --nuit: theme('colors.nuit');
+    --creme: theme('colors.creme.DEFAULT');
+    --jour-libre: theme('colors.creme.jour');
+  }
+
   body {
     @apply bg-creme font-texte text-nuit;
     font-size: 17px;
@@ -26,6 +33,25 @@
   /* Bouton principal. Le texte est foncé : du blanc sur cet orange serait peu lisible. */
   .bouton {
     @apply inline-block rounded-md bg-orange px-[26px] py-4 font-semibold text-nuit transition-colors hover:bg-orange-clair;
+  }
+
+  /* Lien dans un texte, sur fond clair. */
+  .lien {
+    @apply text-orange-fonce underline hover:text-orange-survol;
+  }
+
+  /* Formulaires */
+  .etiquette {
+    @apply mb-1.5 block text-[15px] font-semibold;
+  }
+  .champ {
+    @apply w-full rounded-md border border-trait-champ bg-white px-3.5 text-[16px];
+  }
+  .champ[aria-invalid='true'] {
+    @apply border-2 border-orange-fonce;
+  }
+  .erreur {
+    @apply mt-1.5 text-[15px] font-semibold text-orange-fonce;
   }
 
   /* Emplacement d'une image pas encore fournie. */

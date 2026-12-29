@@ -19,11 +19,13 @@ module.exports = {
           DEFAULT: '#F7F4EF',     // fond clair
           fonce: '#EBE5DB',       // fond clair secondaire
           attente: '#D5CCBE',     // emplacement d'une image à venir
+          jour: '#F4E3D8',        // jour disponible dans l'agenda
         },
         trait: {
           DEFAULT: '#CFC7BA',     // traits sur fond clair
           sombre: '#2C3A48',      // traits sur fond sombre
           bouton: '#5C6B79',      // contour des boutons sur fond sombre
+          champ: '#857E73',       // contour des champs de formulaire
         },
         gris: {
           DEFAULT: '#4A4640',     // texte secondaire sur fond clair

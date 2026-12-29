@@ -1,0 +1,100 @@
+@if (etat() === 'envoye') {
+  <div #confirmation tabindex="-1" class="outline-none">
+    <h3 class="font-titre text-[34px] font-semibold leading-[1.1]">Votre message est envoyé.</h3>
+    <p class="mt-3">Je vous réponds à l’adresse {{ emailEnvoye() }}.</p>
+  </div>
+} @else {
+  <form
+    [formGroup]="formulaire"
+    (ngSubmit)="envoyer()"
+    novalidate
+    aria-label="Envoyer un message"
+    class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,210px),1fr))] gap-x-4 gap-y-[18px]"
+  >
+    <div>
+      <label for="nom" class="etiquette">Votre nom</label>
+      <input
+        id="nom"
+        formControlName="nom"
+        autocomplete="name"
+        required
+        maxlength="70"
+        class="champ h-[50px]"
+        [attr.aria-invalid]="enErreur('nom')"
+        [attr.aria-describedby]="enErreur('nom') ? 'nom-erreur' : null"
+      >
+      @if (enErreur('nom')) {
+        <p id="nom-erreur" class="erreur">Indiquez votre nom.</p>
+      }
+    </div>
+
+    <div>
+      <label for="email" class="etiquette">Votre e-mail</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        required
+        class="champ h-[50px]"
+        [attr.aria-invalid]="enErreur('email')"
+        [attr.aria-describedby]="enErreur('email') ? 'email-erreur' : null"
+      >
+      @if (enErreur('email')) {
+        <p id="email-erreur" class="erreur">Indiquez un e-mail valide, par exemple nom&#64;exemple.fr.</p>
+      }
+    </div>
+
+    <div class="col-span-full">
+      <label for="besoin" class="etiquette">Votre besoin</label>
+      <select id="besoin" formControlName="besoin" class="champ h-[50px]">
+        @for (besoin of besoins; track besoin) {
+          <option [value]="besoin">{{ besoin }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-span-full">
+      <label for="message" class="etiquette">Votre message</label>
+      <textarea
+        id="message"
+        formControlName="message"
+        required
+        maxlength="5000"
+        rows="5"
+        class="champ block py-3"
+        [attr.aria-invalid]="enErreur('message')"
+        [attr.aria-describedby]="enErreur('message') ? 'message-erreur' : null"
+      ></textarea>
+      @if (enErreur('message')) {
+        <p id="message-erreur" class="erreur">Écrivez quelques mots sur votre projet.</p>
+      }
+    </div>
+
+    <!-- Champ piège : hors de l'écran et ignoré par les lecteurs d'écran, seuls les robots le remplissent. -->
+    <div class="absolute -left-[9999px]" aria-hidden="true">
+      <label for="complement">Ne remplissez pas ce champ</label>
+      <input id="complement" formControlName="complement" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="etat() === 'attente' || etat() === 'envoi'"
+      class="bouton col-span-full text-center disabled:cursor-wait"
+    >{{ etat() === 'envoi' ? 'Envoi en cours…' : 'Envoyer mon message' }}</button>
+
+    <div role="alert" class="col-span-full empty:hidden">
+      @if (etat() === 'echec') {
+        <p class="erreur mt-0">
+          Votre message n’est pas parti. Réessayez, ou écrivez-moi à
+          <a href="mailto:contact@ags-concept.com" class="lien">contact&#64;ags-concept.com</a>.
+        </p>
+      }
+    </div>
+    <!-- Affiché seulement sans JavaScript : voir la balise noscript de index.html. -->
+    <p id="formulaire-sans-js" class="erreur col-span-full mt-0 hidden">
+      Ce formulaire a besoin de JavaScript. Écrivez-moi plutôt à contact&#64;ags-concept.com.
+    </p>
+    <p class="col-span-full text-[14px] text-gris">Vos coordonnées servent uniquement à vous répondre.</p>
+  </form>
+}

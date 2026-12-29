@@ -4,7 +4,6 @@ import { AccueilComponent } from './pages/accueil/accueil.component';
 import { ConfidentialiteComponent } from './pages/confidentialite/confidentialite.component';
 import { MentionsLegalesComponent } from './pages/mentions-legales/mentions-legales.component';
 import { RealisationsComponent } from './pages/realisations/realisations.component';
-import { RendezVousComponent } from './pages/rendez-vous/rendez-vous.component';
 import { ServicesComponent } from './pages/services/services.component';
 
 /**
@@ -51,7 +50,8 @@ export const routes: Routes = [
   },
   {
     path: 'rendez-vous',
-    component: RendezVousComponent,
+    // Chargée seulement quand on l'ouvre : le formulaire et l'agenda n'alourdissent pas les autres pages.
+    loadComponent: () => import('./pages/rendez-vous/rendez-vous.component').then((page) => page.RendezVousComponent),
     title: 'Prendre rendez-vous | AGS Concept',
     data: {
       description:

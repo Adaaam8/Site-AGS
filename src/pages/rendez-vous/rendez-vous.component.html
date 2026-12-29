@@ -1,3 +1,39 @@
-<section class="conteneur py-section">
-  <h1 class="text-titre-1">Réservez 15 minutes pour votre site</h1>
+<div
+  class="conteneur grid items-start gap-x-[72px] gap-y-9 pb-[clamp(56px,7vw,96px)] pt-[clamp(40px,6vw,80px)] nav:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] nav:grid-rows-[auto_1fr]"
+>
+  <div class="min-w-0">
+    <h1 class="text-[clamp(44px,5vw,70px)] leading-[1.02] tracking-[-0.01em]">Réservez 15 minutes pour votre site</h1>
+    <p class="mt-[22px] max-w-[460px] text-[18px]">
+      Choisissez un jour et une heure. Je vous appelle, c’est gratuit et cela ne vous engage à rien.
+    </p>
+  </div>
+
+  <app-agenda class="min-w-0 rounded-lg bg-white p-[clamp(20px,3.4vw,44px)] nav:col-start-2 nav:row-span-2 nav:row-start-1" />
+
+  <div class="min-w-0">
+    <h2 class="font-texte text-[18px] font-semibold">Pendant l’appel</h2>
+    <ul class="mt-3 max-w-[460px] divide-y divide-trait border-y border-trait">
+      <li class="py-[13px]">Vous me parlez de votre activité et de vos clients.</li>
+      <li class="py-[13px]">Je vous dis ce qui vous serait utile, et ce qui ne l’est pas.</li>
+      <li class="py-[13px]">Vous repartez avec une idée du prix et du délai.</li>
+    </ul>
+    <h2 class="mt-9 font-texte text-[18px] font-semibold">Vous préférez écrire ou appeler ?</h2>
+    <div class="mt-1.5 flex flex-col items-start">
+      <a href="mailto:contact@ags-concept.com" class="lien py-[9px]">contact&#64;ags-concept.com</a>
+      <a href="tel:+33782928620" class="lien py-[9px]">07 82 92 86 20</a>
+      <a href="https://wa.me/33782928620" class="lien py-[9px]">Envoyer un message WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<section id="ecrire" class="bg-creme-fonce">
+  <div class="conteneur grid items-start gap-x-[72px] gap-y-9 py-section nav:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+    <div class="min-w-0">
+      <h2 class="text-titre-2">Écrivez-moi</h2>
+      <p class="mt-[22px] max-w-[460px] text-[18px]">
+        Quelques lignes suffisent : votre activité, et ce que vous aimeriez. Je vous réponds par e-mail.
+      </p>
+    </div>
+    <app-formulaire class="min-w-0 rounded-lg bg-white p-[clamp(20px,3.4vw,44px)]" />
+  </div>
 </section>
