@@ -1,5 +1,5 @@
 <header class="bg-nuit text-creme">
-  <div class="conteneur flex flex-wrap items-center justify-between gap-x-8 gap-y-3.5 py-[18px]">
+  <div class="conteneur flex flex-wrap items-center justify-between gap-x-3 gap-y-3.5 py-[18px] nav:gap-x-8">
     <a routerLink="/" class="flex items-center gap-3.5">
       <img src="assets/logo.png" alt="" width="46" height="46">
       <span class="font-titre text-[27px] font-semibold">AGS Concept</span>
@@ -11,10 +11,10 @@
       (click)="basculerMenu()"
       [attr.aria-expanded]="menuOuvert()"
       aria-controls="menu-principal"
-      class="h-[46px] rounded-md border border-trait-bouton px-[18px] text-[15px] font-semibold nav:hidden"
+      class="h-[46px] rounded-md border border-trait-bouton px-3 text-[15px] font-semibold min-[390px]:px-[18px] nav:hidden"
     >{{ menuOuvert() ? 'Fermer' : 'Menu' }}</button>
 
-    <!-- Un seul menu pour tous les écrans : en colonne sur téléphone, en ligne à partir de 900 px. -->
+    <!-- Un seul menu pour tous les écrans : en colonne sur téléphone, en ligne à partir de 920 px. -->
     <nav
       id="menu-principal"
       aria-label="Navigation principale"
