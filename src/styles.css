@@ -2,8 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Cormorant Garamond', serif;
+@layer base {
+  body {
+    @apply bg-creme font-texte text-nuit;
+    font-size: 17px;
+    line-height: 1.6;
+    font-variant-numeric: lining-nums;
+  }
+
+  h1,
+  h2 {
+    @apply font-titre font-medium;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Largeur maximale et marges latérales, identiques sur toutes les pages. */
+  .conteneur {
+    @apply mx-auto w-full max-w-page px-6;
+  }
+
+  /* Pages légales : de longs textes, mis en forme sans classe sur chaque balise. */
+  .texte-legal {
+    max-width: 720px;
+  }
+  .texte-legal h2 {
+    @apply mb-3 mt-12 text-3xl font-semibold;
+  }
+  .texte-legal p {
+    @apply mt-3;
+  }
+  .texte-legal ul {
+    @apply mt-3 list-disc pl-6;
+  }
+  .texte-legal strong {
+    @apply font-semibold;
+  }
+  .texte-legal a {
+    @apply text-orange-fonce underline hover:text-orange-survol;
+  }
 }
 
 /* Fade out du formulaire */
