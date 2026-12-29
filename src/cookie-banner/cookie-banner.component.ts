@@ -1,12 +1,13 @@
 import { Component, OnInit, signal, effect, PLATFORM_ID, Inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cookie-banner',
   templateUrl: './cookie-banner.component.html',
   styleUrl: './cookie-banner.component.css',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
 })
 export class CookieBannerComponent implements OnInit {
   isVisible = signal(false);

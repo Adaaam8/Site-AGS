@@ -1,13 +1,8 @@
-<div class="mentions-legales-container">
-  <!-- Header -->
-  <div class="legal-header">
-    <button (click)="goHome()" class="back-btn">← Retour</button>
-    <h1>Mentions Légales</h1>
-  </div>
+<div class="conteneur py-[clamp(64px,8vw,112px)]">
+  <h1 class="text-titre-1">Mentions légales</h1>
 
-  <!-- Content -->
-  <div class="legal-content">
-    <section class="legal-section">
+  <div class="texte-legal">
+    <section>
       <h2>1. Éditeur du Site</h2>
       <p>
         <strong>AGS Concept</strong><br>
@@ -18,14 +13,14 @@
       </p>
     </section>
 
-    <section class="legal-section">
+    <section>
       <h2>2. Responsable de la Publication</h2>
       <p>
         Le responsable de la publication du site est [NOM COMPLET], gérant de AGS Concept.
       </p>
     </section>
 
-    <section class="legal-section">
+    <section>
       <h2>3. Hébergement</h2>
       <p>
         <strong>Hébergeur:</strong> Vercel<br>
@@ -33,7 +28,7 @@
       </p>
     </section>
 
-    <section class="legal-section">
+    <section>
       <h2>4. Propriété Intellectuelle</h2>
       <p>
         L'ensemble des contenus (textes, images, logos, graphismes) présents sur ce site est la propriété exclusive d'AGS Concept
@@ -41,7 +36,7 @@
       </p>
     </section>
 
-    <section class="legal-section">
+    <section>
       <h2>5. Responsabilité</h2>
       <p>
         AGS Concept s'efforce de fournir des informations exactes et à jour. Cependant, nous ne garantissons pas l'exactitude, la complétude
@@ -49,7 +44,7 @@
       </p>
     </section>
 
-    <section class="legal-section">
+    <section>
       <h2>6. Liens Externes</h2>
       <p>
         Ce site contient des liens vers des sites externes. AGS Concept ne saurait être responsable du contenu de ces sites et décline
@@ -57,15 +52,15 @@
       </p>
     </section>
 
-    <section class="legal-section">
+    <section>
       <h2>7. Données Personnelles</h2>
       <p>
         Pour les informations concernant la collecte et l'utilisation de vos données personnelles, veuillez consulter notre
-        <a href="javascript:void(0)" class="legal-link">politique de confidentialité</a>.
+        <a routerLink="/confidentialite">politique de confidentialité</a>.
       </p>
     </section>
 
-    <section class="legal-section">
+    <section>
       <h2>8. Conformité CNIL</h2>
       <p>
         Ce site respecte la Loi Informatique et Libertés (loi n°78-17 du 6 janvier 1978) modifiée et le Règlement Général sur la Protection
@@ -73,16 +68,12 @@
       </p>
     </section>
 
-    <section class="legal-section">
+    <section>
       <h2>9. Modification des Mentions Légales</h2>
       <p>
         AGS Concept se réserve le droit de modifier ces mentions légales à tout moment. Les modifications entrent en vigueur immédiatement
         après leur publication.
       </p>
     </section>
-
-    <div class="legal-footer">
-      <p>&copy; {{ currentYear }} AGS Concept. Tous droits réservés.</p>
-    </div>
   </div>
 </div>
