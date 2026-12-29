@@ -17,6 +17,8 @@
               "browser": "."
             },
             "browser": "index.tsx",
+            "server": "index.server.ts",
+            "outputMode": "static",
             "tsConfig": "tsconfig.json",
             "assets": [
               {

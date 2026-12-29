@@ -25,7 +25,8 @@
     }
   },
   "files": [
-    "./index.tsx"
+    "./index.tsx",
+    "./index.server.ts"
   ],
   "angularCompilerOptions": {
     "disableTypeScriptVersionCheck": true,
