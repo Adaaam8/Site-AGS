@@ -1,3 +1,94 @@
-<section class="conteneur py-section">
-  <h1 class="text-titre-1">Services</h1>
+<section class="conteneur flex flex-wrap items-end gap-x-[72px] gap-y-10 py-section">
+  <div class="min-w-0 flex-[1_1_460px]">
+    <h1 class="text-titre-1">Services et prix</h1>
+    <p class="mt-7 max-w-[520px] text-[18px]">
+      Choisissez ce dont vous avez besoin. Si vous hésitez, on en parle au téléphone : je vous dis ce qui vous serait
+      utile, et ce qui ne l’est pas.
+    </p>
+  </div>
+  <nav aria-label="Les services de cette page" class="min-w-0 flex-[1_1_420px]">
+    <ul class="divide-y divide-trait border-y border-trait">
+      @for (offre of offres; track offre.ancre) {
+        <li>
+          <a
+            routerLink="/services"
+            [fragment]="offre.ancre"
+            class="group flex flex-wrap items-baseline justify-between gap-x-5 py-3.5"
+          >
+            <span class="font-semibold underline decoration-trait-champ underline-offset-4 group-hover:text-orange-fonce">{{ offre.nom }}</span>
+            <span class="font-titre text-[24px] font-semibold leading-tight">dès {{ offre.prix }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
 </section>
+
+<section [id]="vitrine.ancre" class="bg-nuit text-creme">
+  <div class="conteneur flex flex-wrap gap-x-[72px] gap-y-10 py-section">
+    <div class="min-w-0 flex-[1_1_420px]">
+      <h2 class="text-titre-2">{{ vitrine.nom }}</h2>
+      <p class="mt-5 font-titre text-[clamp(54px,6vw,78px)] font-medium leading-none text-orange-clair">
+        <span class="font-texte text-[16px] text-gris-clair">à partir de </span>{{ vitrine.prix }}
+      </p>
+      <p class="mt-7 max-w-[500px] text-[18px]">{{ vitrine.detail }}</p>
+      <p class="mt-4 max-w-[500px] text-gris-clair">{{ vitrine.aSavoir }}</p>
+    </div>
+    <div class="min-w-0 flex-[1_1_460px]">
+      <h3 class="text-[20px] font-semibold">Ce qui est compris</h3>
+      <ul class="mt-4 divide-y divide-trait-sombre border-y border-trait-sombre">
+        @for (element of vitrine.inclus; track element) {
+          <li class="py-3">{{ element }}</li>
+        }
+      </ul>
+      <a routerLink="/rendez-vous" class="bouton mt-8">Parler de mon site</a>
+    </div>
+  </div>
+</section>
+
+<div class="conteneur divide-y divide-trait">
+  @for (offre of autresOffres; track offre.ancre) {
+    <section [id]="offre.ancre" class="flex flex-wrap gap-x-[72px] gap-y-9 py-section">
+      <div class="min-w-0 flex-[1_1_420px]">
+        <h2 class="text-titre-2">{{ offre.nom }}</h2>
+        <p class="mt-3 font-titre text-[36px] font-semibold leading-tight text-orange-fonce">
+          <span class="font-texte text-[16px] font-normal text-gris">à partir de </span>{{ offre.prix }}
+        </p>
+        <p class="mt-6 max-w-[500px] text-[18px]">{{ offre.detail }}</p>
+        <p class="mt-4 max-w-[500px] text-gris">{{ offre.aSavoir }}</p>
+      </div>
+      <div class="min-w-0 flex-[1_1_460px]">
+        <h3 class="text-[20px] font-semibold">Ce qui est compris</h3>
+        <ul class="mt-4 divide-y divide-trait border-y border-trait">
+          @for (element of offre.inclus; track element) {
+            <li class="py-3">{{ element }}</li>
+          }
+        </ul>
+        <a routerLink="/rendez-vous" class="lien mt-5 inline-block py-2.5 font-semibold">En parler avec moi</a>
+      </div>
+    </section>
+  }
+</div>
+
+<section class="bg-creme-fonce">
+  <div class="conteneur py-section">
+    <h2 class="max-w-[760px] text-titre-2">Avant de vous décider</h2>
+    <div class="mt-11 divide-y divide-trait border-y border-trait">
+      <div class="flex flex-wrap gap-x-10 gap-y-1.5 py-[26px]">
+        <h3 class="flex-[1_1_260px] text-[21px] font-semibold">Le prix final</h3>
+        <p class="max-w-[640px] flex-[2_1_420px]">
+          Les prix affichés sont des prix de départ. Le devis précise le prix final avant le début du travail.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-x-10 gap-y-1.5 py-[26px]">
+        <h3 class="flex-[1_1_260px] text-[21px] font-semibold">Les frais de chaque année</h3>
+        <p class="max-w-[640px] flex-[2_1_420px]">
+          Un site a besoin d’une adresse (votre-enseigne.fr) et d’un hébergement.
+          [À COMPLÉTER : qui les paie, et combien par an environ]
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-bandeau-rendez-vous />
