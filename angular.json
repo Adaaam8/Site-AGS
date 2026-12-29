@@ -28,6 +28,11 @@
                 "glob": "favicon.png",
                 "input": ".",
                 "output": "/"
+              },
+              {
+                "glob": "sitemap.xml",
+                "input": "public",
+                "output": "/"
               }
             ],
             "styles": [
