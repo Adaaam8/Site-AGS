@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Location } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { CookieBannerComponent } from './cookie-banner/cookie-banner.component';
 import { FooterComponent } from './layout/footer.component';
 import { HeaderComponent } from './layout/header.component';
@@ -11,4 +13,19 @@ import { HeaderComponent } from './layout/header.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterOutlet, HeaderComponent, FooterComponent, CookieBannerComponent],
 })
-export class AppComponent {}
+export class AppComponent {
+  /** Sur la page rendez-vous, l'en-tête et le pied de page sont allégés pour ne pas distraire. */
+  readonly allege = signal(estPageRendezVous(inject(Location).path()));
+
+  constructor() {
+    inject(Router)
+      .events.pipe(takeUntilDestroyed())
+      .subscribe((evenement) => {
+        if (evenement instanceof NavigationEnd) this.allege.set(estPageRendezVous(evenement.urlAfterRedirects));
+      });
+  }
+}
+
+function estPageRendezVous(adresse: string): boolean {
+  return /^\/rendez-vous(?:[/?#]|$)/.test(adresse);
+}

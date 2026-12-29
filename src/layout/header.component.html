@@ -5,37 +5,41 @@
       <span class="font-titre text-[27px] font-semibold">AGS Concept</span>
     </a>
 
-    <button
-      id="bouton-menu"
-      type="button"
-      (click)="basculerMenu()"
-      [attr.aria-expanded]="menuOuvert()"
-      aria-controls="menu-principal"
-      class="h-[46px] rounded-md border border-trait-bouton px-3 text-[15px] font-semibold min-[390px]:px-[18px] nav:hidden"
-    >{{ menuOuvert() ? 'Fermer' : 'Menu' }}</button>
+    @if (allege()) {
+      <a routerLink="/" class="py-2.5 text-[15px] underline transition-colors hover:text-orange-clair">Accueil</a>
+    } @else {
+      <button
+        id="bouton-menu"
+        type="button"
+        (click)="basculerMenu()"
+        [attr.aria-expanded]="menuOuvert()"
+        aria-controls="menu-principal"
+        class="h-[46px] rounded-md border border-trait-bouton px-3 text-[15px] font-semibold min-[390px]:px-[18px] nav:hidden"
+      >{{ menuOuvert() ? 'Fermer' : 'Menu' }}</button>
 
-    <!-- Un seul menu pour tous les écrans : en colonne sur téléphone, en ligne à partir de 920 px. -->
-    <nav
-      id="menu-principal"
-      aria-label="Navigation principale"
-      class="basis-full flex-col text-[19px] nav:flex nav:basis-auto nav:flex-row nav:items-center nav:gap-[30px] nav:text-[15px]"
-      [class.hidden]="!menuOuvert()"
-      [class.flex]="menuOuvert()"
-    >
-      @for (lien of liens; track lien.texte) {
+      <!-- Un seul menu pour tous les écrans : en colonne sur téléphone, en ligne à partir de 920 px. -->
+      <nav
+        id="menu-principal"
+        aria-label="Navigation principale"
+        class="basis-full flex-col text-[19px] nav:flex nav:basis-auto nav:flex-row nav:items-center nav:gap-[30px] nav:text-[15px]"
+        [class.hidden]="!menuOuvert()"
+        [class.flex]="menuOuvert()"
+      >
+        @for (lien of liens; track lien.texte) {
+          <a
+            [routerLink]="lien.adresse"
+            [fragment]="lien.ancre"
+            routerLinkActive
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="correspondanceExacte"
+            class="border-t border-trait-sombre py-[13px] transition-colors hover:text-orange-clair nav:border-0 nav:py-2.5"
+          >{{ lien.texte }}</a>
+        }
         <a
-          [routerLink]="lien.adresse"
-          [fragment]="lien.ancre"
-          routerLinkActive
-          ariaCurrentWhenActive="page"
-          [routerLinkActiveOptions]="correspondanceExacte"
-          class="border-t border-trait-sombre py-[13px] transition-colors hover:text-orange-clair nav:border-0 nav:py-2.5"
-        >{{ lien.texte }}</a>
-      }
-      <a
-        routerLink="/rendez-vous"
-        class="mt-3 rounded-md bg-orange px-[22px] py-3 text-center font-semibold text-nuit transition-colors hover:bg-orange-clair nav:mt-0"
-      >Prendre rendez-vous</a>
-    </nav>
+          routerLink="/rendez-vous"
+          class="mt-3 rounded-md bg-orange px-[22px] py-3 text-center font-semibold text-nuit transition-colors hover:bg-orange-clair nav:mt-0"
+        >Prendre rendez-vous</a>
+      </nav>
+    }
   </div>
 </header>

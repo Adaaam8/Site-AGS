@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   IsActiveMatchOptions,
@@ -23,6 +23,9 @@ interface LienMenu {
   imports: [RouterLink, RouterLinkActive],
 })
 export class HeaderComponent {
+  /** Version allégée : le logo et un lien « Accueil », sans menu. */
+  readonly allege = input(false);
+
   readonly liens: LienMenu[] = [
     { texte: 'Réalisations', adresse: '/realisations' },
     { texte: 'Offres et prix', adresse: '/services' },
