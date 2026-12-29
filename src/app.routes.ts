@@ -63,13 +63,13 @@ export const routes: Routes = [
     component: MentionsLegalesComponent,
     title: 'Mentions légales | AGS Concept',
     data: {
-      description: 'Éditeur, hébergeur et conditions d’utilisation du site AGS Concept.',
+      description: 'Qui édite et qui héberge le site AGS Concept, et comment me contacter.',
     },
   },
   {
     path: 'confidentialite',
     component: ConfidentialiteComponent,
-    title: 'Politique de confidentialité | AGS Concept',
+    title: 'Confidentialité | AGS Concept',
     data: {
       description:
         'Quelles données le site AGS Concept collecte, à quoi elles servent et comment exercer vos droits.',

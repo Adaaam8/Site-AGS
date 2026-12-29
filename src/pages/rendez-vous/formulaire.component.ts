@@ -9,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 type NomChamp = 'nom' | 'email' | 'besoin' | 'message';
 
@@ -17,7 +18,7 @@ type NomChamp = 'nom' | 'email' | 'besoin' | 'message';
   templateUrl: './formulaire.component.html',
   host: { class: 'block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
 })
 export class FormulaireComponent {
   /** La même liste est vérifiée par api/contact.js : modifier les deux ensemble. */

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ConsentementService } from '../../consentement/consentement.service';
 
 @Component({
   selector: 'app-confidentialite',
@@ -7,4 +8,6 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
 })
-export class ConfidentialiteComponent {}
+export class ConfidentialiteComponent {
+  readonly consentement = inject(ConsentementService);
+}
