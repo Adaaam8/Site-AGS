@@ -10,7 +10,6 @@ import { ServicesComponent } from './services/services.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { MentionsLegalesComponent } from './mentions-legales/mentions-legales.component';
 import { PolitiqueConfidentialiteComponent } from './politique-confidentialite/politique-confidentialite.component';
-import { ChatbotComponent } from './chatbot/chatbot.component';
 
 interface ServiceCard {
   title: string;
@@ -40,7 +39,7 @@ interface ProcessStep {
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, HttpClientModule, ContactComponent, PortfolioV2Component, CookieBannerComponent, HeroComponent, ServicesComponent, SidebarComponent, MentionsLegalesComponent, PolitiqueConfidentialiteComponent, ChatbotComponent]
+  imports: [CommonModule, HttpClientModule, ContactComponent, PortfolioV2Component, CookieBannerComponent, HeroComponent, ServicesComponent, SidebarComponent, MentionsLegalesComponent, PolitiqueConfidentialiteComponent]
 })
 export class AppComponent implements AfterViewChecked{
   @ViewChild(SidebarComponent) sidebar!: SidebarComponent;
